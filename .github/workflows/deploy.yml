@@ -27,7 +27,7 @@ jobs:
         run: test -f index.html
 
       - name: Run Application Test
-        run: grep -q "Online Shopping Store" index.html
+        run: grep -q "Discover Your Next Favourite" index.html
 
       - name: Build Successful
         run: echo "Application build and tests completed successfully!"
