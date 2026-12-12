@@ -1,57 +1,256 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Online Shopping Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Shopping</title>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: #f2f2f2;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        h1 {
-            color: #333;
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #202438;
+        }
+
+        header {
+            background: #171c32;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #8b9cff;
+        }
+
+        .cart {
+            background: #303957;
+            padding: 11px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #242d50, #5668a9);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #dce2ff;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(230px, 1fr)
+            );
+            gap: 25px;
         }
 
         .product {
             background: white;
-            padding: 20px;
-            margin: 20px auto;
-            width: 250px;
-            border-radius: 10px;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-image {
+            background: #edf0ff;
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .product h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #85899a;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: bold;
+            color: #5368d5;
+            margin-bottom: 18px;
         }
 
         button {
-            background: #2563eb;
+            background: #5368d5;
             color: white;
-            padding: 10px 20px;
             border: none;
-            border-radius: 5px;
+            padding: 12px 22px;
+            border-radius: 8px;
             cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #394eaf;
+        }
+
+        footer {
+            background: #171c32;
+            color: #c4c9dc;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            header {
+                justify-content: center;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Online Shopping Store</h1>
+    <header>
+        <div class="logo">NOVA<span>.</span></div>
 
-    <div class="product">
-        <h2>Wireless Headphones</h2>
-        <p>Price: ₹1499</p>
-        <button onclick="alert('Product added to cart!')">
-            Add to Cart
-        </button>
-    </div>
+        <div class="cart">
+            🛒 Cart: <span id="cart-count">0</span>
+        </div>
+    </header>
 
-    <div class="product">
-        <h2>Smart Watch</h2>
-        <p>Price: ₹2499</p>
-        <button onclick="alert('Product added to cart!')">
-            Add to Cart
-        </button>
-    </div>
+    <section class="hero">
+        <h1>Discover Your Next Favourite</h1>
+        <p>Explore quality products at amazing prices.</p>
+    </section>
+
+    <main class="container">
+
+        <h2 class="section-title">Featured Products</h2>
+
+        <div class="products">
+
+            <div class="product">
+                <div class="product-image">🎧</div>
+                <h3>Wireless Headphones</h3>
+                <p class="description">
+                    Experience music like never before.
+                </p>
+                <p class="price">₹1,499</p>
+                <button onclick="addToCart('Wireless Headphones')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <div class="product-image">⌚</div>
+                <h3>Smart Watch</h3>
+                <p class="description">
+                    Stay connected wherever you go.
+                </p>
+                <p class="price">₹2,499</p>
+                <button onclick="addToCart('Smart Watch')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <div class="product-image">📷</div>
+                <h3>Digital Camera</h3>
+                <p class="description">
+                    Capture your favourite moments.
+                </p>
+                <p class="price">₹5,999</p>
+                <button onclick="addToCart('Digital Camera')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="product">
+                <div class="product-image">🎒</div>
+                <h3>Travel Backpack</h3>
+                <p class="description">
+                    Your perfect everyday companion.
+                </p>
+                <p class="price">₹1,199</p>
+                <button onclick="addToCart('Travel Backpack')">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 NOVA Store. All rights reserved.
+        <br><br>
+        Built as a DevOps CI/CD demonstration project.
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+
+            document.getElementById("cart-count").textContent =
+                cartCount;
+
+            alert(productName + " added to cart!");
+        }
+    </script>
 
 </body>
 </html>
